@@ -123,7 +123,7 @@ pub const DAYS_2024: [(fn(), &str); 6] = [
     // (day_2024_25::main, "Day 25"),
 ];
 
-pub const DAYS_2023: [(fn(), &str); 24] = [
+pub const DAYS_2023: [(fn(), &str); 25] = [
     (day_2023_01::main, "Day 1"),
     (day_2023_02::main, "Day 2"),
     (day_2023_03::main, "Day 3"),
@@ -148,7 +148,7 @@ pub const DAYS_2023: [(fn(), &str); 24] = [
     (day_2023_22::main, "Day 22"),
     (day_2023_23::main, "Day 23"),
     (day_2023_24::main, "Day 24"),
-    //     (day_2023_25::main, "Day 25"),
+    (day_2023_25::main, "Day 25"),
 ];
 
 pub const DAYS_2022: [(fn(), &str); 25] = [
