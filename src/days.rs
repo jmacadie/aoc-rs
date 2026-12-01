@@ -1,6 +1,6 @@
 use std::fmt::Display;
 
-pub const YEARS: [Year; 11] = [
+pub const YEARS: [Year; 12] = [
     Year::Y2015,
     Year::Y2016,
     Year::Y2017,
@@ -12,6 +12,7 @@ pub const YEARS: [Year; 11] = [
     Year::Y2023,
     Year::Y2024,
     Year::Y2025,
+    Year::Y2026,
 ];
 
 #[derive(Debug, Clone, Copy)]
@@ -27,6 +28,7 @@ pub enum Year {
     Y2023,
     Y2024,
     Y2025,
+    Y2026,
 }
 
 impl Display for Year {
@@ -43,6 +45,7 @@ impl Display for Year {
             Self::Y2023 => write!(f, "2023")?,
             Self::Y2024 => write!(f, "2024")?,
             Self::Y2025 => write!(f, "2025")?,
+            Self::Y2026 => write!(f, "2026")?,
         }
         Ok(())
     }
@@ -61,6 +64,7 @@ pub fn count(year: Year) -> usize {
         Year::Y2023 => DAYS_2023.len(),
         Year::Y2024 => DAYS_2024.len(),
         Year::Y2025 => DAYS_2025.len(),
+        Year::Y2026 => DAYS_2026.len(),
     }
 }
 
@@ -77,8 +81,24 @@ pub fn get(year: Year, day: usize) -> (fn(), &'static str) {
         Year::Y2023 => DAYS_2023[day - 1],
         Year::Y2024 => DAYS_2024[day - 1],
         Year::Y2025 => DAYS_2025[day - 1],
+        Year::Y2026 => DAYS_2026[day - 1],
     }
 }
+
+pub const DAYS_2026: [(fn(), &str); 1] = [
+    (day_2026_01::main, "Day 1"),
+    // (day_2026_02::main, "Day 2"),
+    // (day_2026_03::main, "Day 3"),
+    // (day_2026_04::main, "Day 4"),
+    // (day_2026_05::main, "Day 5"),
+    // (day_2026_06::main, "Day 6"),
+    // (day_2026_07::main, "Day 7"),
+    // (day_2026_08::main, "Day 8"),
+    // (day_2026_09::main, "Day 9"),
+    // (day_2026_10::main, "Day 10"),
+    // (day_2026_11::main, "Day 11"),
+    // (day_2026_12::main, "Day 12"),
+];
 
 pub const DAYS_2025: [(fn(), &str); 12] = [
     (day_2025_01::main, "Day 1"),

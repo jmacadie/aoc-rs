@@ -89,7 +89,7 @@ fn pick_year() -> io::Result<Option<Year>> {
     let mut buffer = String::new();
 
     loop {
-        buffer.truncate(0);
+        buffer.clear();
         io::stdin().lock().read_line(&mut buffer)?;
         trim_newline(&mut buffer);
 
@@ -144,9 +144,14 @@ fn pick_year() -> io::Result<Option<Year>> {
                     return Ok(Some(Year::Y2024));
                 }
             }
-            "11" | "2025" | "" => {
+            "11" | "2025" => {
                 if confirm_year("2025")? {
                     return Ok(Some(Year::Y2025));
+                }
+            }
+            "12" | "2026" | "" => {
+                if confirm_year("2026")? {
+                    return Ok(Some(Year::Y2026));
                 }
             }
             "h" | "help" => show_years(),
@@ -183,7 +188,7 @@ fn pick_day(year: Year) -> io::Result<Option<usize>> {
     let mut buffer = String::new();
 
     loop {
-        buffer.truncate(0);
+        buffer.clear();
         io::stdin().lock().read_line(&mut buffer)?;
         trim_newline(&mut buffer);
 
@@ -253,7 +258,8 @@ fn show_days(year: Year) {
         Year::Y2023 => show_days_inner(days::DAYS_2023.iter()),
         Year::Y2024 => show_days_inner(days::DAYS_2024.iter()),
         Year::Y2025 => show_days_inner(days::DAYS_2025.iter()),
-    };
+        Year::Y2026 => show_days_inner(days::DAYS_2026.iter()),
+    }
     println!();
     println!("Type the list number, but NOT the day value");
     println!("  - blank will select all days");
