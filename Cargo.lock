@@ -170,6 +170,7 @@ dependencies = [
  "day_2025_11",
  "day_2025_12",
  "day_2026_01",
+ "day_2026_02",
  "gag",
  "took",
 ]
@@ -967,6 +968,10 @@ version = "0.1.0"
 
 [[package]]
 name = "day_2026_01"
+version = "0.1.0"
+
+[[package]]
+name = "day_2026_02"
 version = "0.1.0"
 
 [[package]]
